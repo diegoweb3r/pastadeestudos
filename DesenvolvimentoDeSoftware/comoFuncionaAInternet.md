@@ -22,3 +22,29 @@ Intranets são redes privadas restritas a membros de uma organização particula
 <p align="justify">
 Já Extranets são semelhantes, mas são abertas, normalmente usadas para compartilhar informações de forma segura para interessados. Ambos os serviços funcionam na infraestrutura da internet e usam os mesmos protocolos.
 </p>
+
+## Diferença entre página WEB, site, servidor web e mecanismos de busca
+<p align="justify">
+Nesse mundo existem muitos conceitos e jargões utilizados, inclusive, de maneira errada. Aqui vão alguns:
+<ul>
+<li>Página Web: um documento que pode ser mostrado através de um navegador.</li>
+<li>Site: conjunto de páginas web agrupadas e conectadas de diversas formas.</li>
+<li>Servidor web: computador que hospeda um site.</li>
+<li>Mecanismos de busca: mecanismo que auxilia a encontrar outras páginas</li>
+</ul> 
+
+### Página Web
+É um documento renderizado por um navegador. Escrito usando HTML, podendo ter a ela varias incorporações de estilo, scripts e mídias. As páginas são acessadas através de um endereço único.
+
+### Site
+Um site possui várias páginas web ligadas de alguma forma, compartilhando o mesmo domínio. Geralmente você navega entra as várias paginas através de links âncoras.
+
+### Servidor Web
+Um servidor é nada mais que um computador que hospeda um ou mais websites. Isso significa que todos os arquivos necessários para o website funcionar estão nessa máquina servidor. Ele envia sempre que necessário e requisitado.
+
+### Mecanismos de busca
+Os mecanismos de busca são um tipo diferente de website. Ele auxilia na busca em outros websites.
+</p>
+<p align="justify">
+
+</p>
