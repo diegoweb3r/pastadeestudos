@@ -48,7 +48,7 @@ Todo algoritmo possui uma série de propriedades:
 </ul>
 </p>
 
-#### 3.4 Representação de um algoritmo
+### 3.4 Representação de um algoritmo
 <p align="justify">
 Para ser útil, um algoritmo deve ser entendido da mesma forma por todos que o utilizarem. 
 Existem diversas formas para formalizar e representar um algoritmo, alguns exemplos:
@@ -59,3 +59,17 @@ Existem diversas formas para formalizar e representar um algoritmo, alguns exemp
 <li> Diagrama de Chapin</li>
 </ul>
 </p>
+
+### 3.5 Diagrama de Blocos - Fluxogramas
+<p align="justify">
+Existem alguns tipos de representação de diagrama de blocos, explicaremos aqui o fluxograma: Diagrama de representação de um algoritmo.
+Um fluxograma possui um grande apelo visual e aplicação no entendimento de processos industriais. Deve possuir um sintaxe e uma semântica bem definida. A sintaxe correta significa que precisa de uma forma correta para empregar seus elementos. Já a semântica indica como interpreta-lo. Então para criar um fluxograma que represente um algoritmo, deve-se construir cada passo usando um simbolo apropriado na norma.
+
+#### 3.5.1 Fluxograma mínimo
+O menor fluxograma não executa nada, é informativo. Todo fluxograma começa com inicio e termina com fim. O simbolo pra esses casos é o retângulo arredondado. Esses símbolos não representam nenhuma operação mas são essenciais para determinar início e fim. Os elementos do fluxograma são conectados por setas que indicam o caminho a ser seguido.
+
+#### 3.5.2 Fluxograma com decisões sequenciais
+Um fluxograma contendo apenas comandos sequencias é aquele que, a partir do símbolo de inicio, permite a execução das instruções contidas nos símbolos subsequentes. 
+As variáveis existentes na fórmula anterior deverão também estar presentes na solução apresentada pelo fluxograma. Mas aqui, as variáveis tem significado diferente: representam simbolicamente espaços na memoria que serão atribuído valores. A forma para receber as variáveis é o trapézio. Outro símbolo muito utilizado é o retângulo que recebe um processo executado sem questionamento.
+</p>   
+ 

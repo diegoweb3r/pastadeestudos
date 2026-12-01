@@ -473,5 +473,66 @@ service.premium("'arlogh Qoylu'pu'?", 40);
 
 ### Solução
 
-```javascript
+```
+ free(text) {
+   return this.api.fetch(text).then((result) =>{
+      return result.translation;  
+    });
+  } 
+  batch(texts) {
+    if (texts.length === 0) {
+    return Promise.reject(new BatchIsEmpty());
+  }
+
+  const result = Promise.all(
+    texts.map((text) => {
+      return this.free(text);
+    })
+  );
+
+  return result;
+    
+  }
+  request(text, i = 0) {
+    return new Promise((resolve, reject) =>{
+      this.api.request(text, (error) =>{
+        if(error){
+          if (i < 2){
+            return this.request(text, i + 1)
+            .then(resolve)
+            .catch(reject);
+          } else{
+            reject(error)
+          }
+        } else{
+          resolve(undefined)
+        }})
+    })
+  }
+
+premium(text, minimumQuality) {
+  return this.api.fetch(text)
+    .then((result) => {
+      if (result.quality < minimumQuality) {
+        throw new QualityThresholdNotMet(text);
+      }
+
+      return result.translation;
+    })
+    .catch((error) => {
+      if (error instanceof NotAvailable) {
+        return this.request(text)
+          .then(() => this.api.fetch(text))
+          .then((result) => {
+            if (result.quality < minimumQuality) {
+              throw new QualityThresholdNotMet(text);
+            }
+
+            return result.translation;
+          });
+      }
+
+      throw error;
+    });
+}
 ```
