@@ -70,6 +70,23 @@ O menor fluxograma não executa nada, é informativo. Todo fluxograma começa co
 
 #### 3.5.2 Fluxograma com decisões sequenciais
 Um fluxograma contendo apenas comandos sequencias é aquele que, a partir do símbolo de inicio, permite a execução das instruções contidas nos símbolos subsequentes. 
-As variáveis existentes na fórmula anterior deverão também estar presentes na solução apresentada pelo fluxograma. Mas aqui, as variáveis tem significado diferente: representam simbolicamente espaços na memoria que serão atribuído valores. A forma para receber as variáveis é o trapézio. Outro símbolo muito utilizado é o retângulo que recebe um processo executado sem questionamento.
+As variáveis existentes na fórmula anterior deverão também estar presentes na solução apresentada pelo fluxograma. Mas aqui, as variáveis tem significado diferente: representam simbolicamente espaços na memoria que serão atribuído valores. A forma para receber as variáveis é o trapézio. Outro símbolo muito utilizado é o retângulo que recebe um processo executado sem questionamento. Símbolos para exibir é o paralelograma.
+
+#### 3.5.3 Fluxograma com comandos de decisão
+Existe também uma forma específica para para decisões do algoritmo: losango. Desse simbolo partem duas setas indicando o caminho a depender do valor da expressão. O resultado dessa expressão é um valor lógico, considerando dois possíveis: verdadeiro ou falso. A convenção diz que verdadeiro no lado direito e falso no lado esquerdo.
+
+#### 3.5.3 Fluxograma com comandos de repetição
+A repetição é dada pelo caminho fechada que são do simbolo de decisão e que volta para ele. A linha de retorno deve ser desenhada imediatamente antes do símbolo de decisão.
+
+
+| Símbolo | Nome | Utilidade |
+| :---: | :--- | :--- |
+| Oval / Elipse | Terminador | Indica o início ou o fim de um algoritmo ou processo. |
+| Retângulo | Processo | Representa uma ação, operação ou instrução executada pelo algoritmo, como cálculos e atribuições. |
+| Linha com seta | Linha de fluxo | Indica a direção e a sequência de execução das etapas do algoritmo. |
+| Trapézio | Entrada manual | Representa a entrada de dados realizada manualmente pelo usuário, como digitar um nome ou número. |
+| Paralelogramo | Exibição | Representa a saída de dados, ou seja, a apresentação de informações ao usuário. |
+| Losango | Decisão | Representa uma condição que determina caminhos diferentes no fluxo, geralmente com respostas como Sim/Não ou Verdadeiro/Falso. |
+
 </p>   
  
