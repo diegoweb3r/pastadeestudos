@@ -166,5 +166,5 @@ export default function App() {
 
 ### Passo 03
 Para tornar a interface interativa, devemos usar o estado. Considere o estado como um conjunto mínimo de dados variáveis que seu aplicativo precisa armazenar. O princípio mais importante para estrutura-lo é manter DRY (don't repeat yourself).
-
+https://react.dev/learn/thinking-in-react
 </p>
