@@ -1,3 +1,5 @@
+
+
 # Playlist
 
 ### Instructions
@@ -64,8 +66,6 @@ console.log(array);
 //=> [1, 2, 3, 4]
 ```
 
-### Instructions
-
 <p align="justify">
 
 Ozan is putting together a playlist for an upcoming roadtrip. He doesn't want to hear the same track more than once, but the playlist has gotten so long that he's having trouble remembering which tracks have already been added.
@@ -95,7 +95,7 @@ removeDuplicates(playlist);
 //=> ['Court and Spark - Joni Mitchell', 'Big Yellow Taxi - Joni Mitchell']
 ```
 
-#### Task 2 - Check whether a track exists
+#### Task 2 - Check if a track exists
 
 <p align="justify">
 
@@ -143,4 +143,76 @@ Implement the deleteTrack function, which takes a playlist and a track as parame
 </p>
 
 ```javascript
-const playlist =
+const playlist = [
+  'The Treasure - Fra Lippo Lippi',
+  'After the Fall - Klaus Nomi',
+];
+
+deleteTrack(playlist, 'The Treasure - Fra Lippo Lippi');
+//=> ['After the Fall - Klaus Nomi']
+
+deleteTrack(playlist, 'I Feel the Magic - Belinda Carlisle');
+//=> ['After the Fall - Klaus Nomi']
+```
+
+#### Task 5 - List unique artists
+
+<p align="justify">
+
+Implement the listArtists function, which takes a playlist as a parameter and returns the list of unique artists in the playlist. Note that the names of the tracks are formatted like `<SONG> - <ARTIST>`.
+
+</p>
+
+```javascript
+const playlist = [
+  'All Mine - Portishead',
+  'Sight to Behold - Devendra Banhart',
+  'Sour Times - Portishead',
+];
+
+listArtists(playlist);
+//=> ['Portishead', 'Devendra Banhart']
+```
+
+### Solução
+
+```
+export function removeDuplicates(playlist) {
+  const set = new Set(playlist);
+  playlist = Array.from(set);
+  return playlist;
+}
+
+export function hasTrack(playlist, track) {
+  const set = new Set(playlist);
+  return set.has(track);
+}
+
+export function addTrack(playlist, track) {
+  const set = new Set(playlist);
+  set.add(track);
+  playlist = Array.from(set);
+
+  return playlist;
+}
+
+export function deleteTrack(playlist, track) {
+  const set = new Set(playlist);
+  set.delete(track);
+  playlist = Array.from(set);
+
+  return playlist;
+}
+
+export function listArtists(playlist) {
+  const set = new Set;
+  for (const track of playlist){
+    const artist = track.split(" - ");
+    set.add(artist[1]); 
+  };
+
+  return Array.from(set);
+  
+}
+```
+
