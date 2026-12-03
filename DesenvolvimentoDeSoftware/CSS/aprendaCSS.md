@@ -25,6 +25,7 @@ Esse conteúdo vai sair do elemento.
 
 O modelo de caixa é essencial no CSS. 
 ### Conteúdo e dimensionamento
+<p align="justify">
 As caixas têm comportamento diferente com base no valor display, nas dimensões definidas e no conteúdo que contêm. O conteúdo afeta o tamanho da caixa por padrão. Pode ser controlado através do dimensionamento extrínseco ou intrínseco para permitir que o navegador tome decisões com base no tamanho do conteúdo.
 O padrão dos navegadores é contabilizar o padding e borda como parte do conteúdo, aumentando seu tamanho. Para controlar melhor o tamanho, indica-se utilizar o box-sizing: border-box, que exclui do calculo padding e borda.
 </p>

@@ -1,0 +1,1 @@
+https://web.dev/articles/lcp?hl=pt-br
