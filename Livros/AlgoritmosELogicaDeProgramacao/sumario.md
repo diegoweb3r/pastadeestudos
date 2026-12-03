@@ -10,4 +10,10 @@ Resumo do livro
 
 ## Sumário
 * [Capítulo 01](/Livros/AlgoritmosELogicaDeProgramacao/algoritmoELogicaDeProgramacao.md#capítulo-01)
+* [Capítulo 02](/Livros/AlgoritmosELogicaDeProgramacao/Capitulo02.md)
+* [Capítulo 03](/Livros/AlgoritmosELogicaDeProgramacao/Capitulo03.md)
 ---
+
+<p align="justify">
+* Destaco que podem haver conteúdos que decidi não incluir nos resumos
+</p>

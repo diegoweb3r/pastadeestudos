@@ -1,4 +1,4 @@
-## Capítulo 01
+## Capítulo 03
 ### 3.1 Revisão do conceito de algoritmo
 <p align="justify">
 Algoritmo é o processo de cálculo, ou resolução de um grupo de problemas, semelhantes em que se estipulam regras para obtenção do resultado. Resumindo muito: caminho para a solução de um problema
@@ -90,3 +90,60 @@ A repetição é dada pelo caminho fechada que são do simbolo de decisão e que
 
 </p>   
  
+### 3.7 Outras representações de algoritmos
+#### 3.7.1 Diagramas de Nassi-Schneidermann
+<p align="justify">
+São diagramas que representam o algoritmo por uma grande caixa, cujo interior é subdividido de forma conveniente a permitir o fácil entendimento do algoritmo.
+
+![Imagem](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUeRp2zVfmGSB6wVkcpU_sU-t0Dot6fsqjA0zgGmigHqhZSFgPSVAGWJSy&s=10)
+</p>
+
+### 3.8 Convenções para tipos de dados
+<p align="justify">
+Um algoritmo não indica o tipo do valor que opera. Números como 4 e 67 podem ser utilizados como inteiros ou reais, já 45,78 e 55,09 são reais. Existem caracteres, cadeia de caracteres, caracteres simples e valores lógicos. E por isso deve-se convencionar o formato desses tipos de dados.
+</p>
+
+#### 3.8.1 Números
+<p align="justify">
+Os números manipulados em um algoritmo pode ser inteiro ou real. Os inteiros são escritos sem separador decimal já os reais separa-se  com ponto. Números muito grande podem ser escritos em notação científica. 
+</p>
+
+#### 3.8.2 Caracteres e cadeias de caracteres
+<p align="justify">
+Representam uma única letra ou símbolo de texto. Os caracteres em um algoritmo são representados e limitando-os com apóstrofes. Inclui-se caracteres especiais: !@#$#$ e espaços. Em algumas linguagens existe limitação para o número de caracteres em uma cadeia, convenciona-se o limite de  255.
+</p>
+
+#### 3.8.3 Valores lógicos
+<p align="justify">
+Os valores lógico ou booleanos são os que representam apresentam apenas dois estados: verdadeiro ou falso. Convenciona-se o uso dos termos em ingles.
+</p>
+
+
+### 3.9 Convenções para os nomes de variáveis
+<p align="justify">
+As variáveis utilizadas devem ser escritas de modo claro, inteligível. Em por isso convenciona-se algumas regras:
+<ul>
+<li>Nomes com até 63 caracteres de comprimento</li>
+<li>Devem ser iniciados por caractere alfabético (letra) ou _</li>
+<li>Podem conter números desde que iniciados por letra</li>
+<li>Além de letra, números e o _ não é aceitou nenhum outro símbolo</li>
+<li>Letras fora do alfabeto ocidental não são aceitas</li>
+<li>Não fará diferenciação entre maiúsculas e minúsculas</li>
+</ul>
+</p>
+
+### 3.10 Convenções para as expressões
+#### 3.10.1 Operação de atribuição
+<p align="justify">
+Atribuição é a operação que permite armazenar um valor em uma variável. Para essa operação, utiliza-se a seta a esquerda, sendo o nome da variável o escrito a esquerda e o valor a ser atribuído, escrito a direita.
+</p>
+
+#### 3.10.1 Operação aritméticas
+<p align="justify">
+São definidas as quatro operações aritméticas: adição, subtração, multiplicação e divisão. Dependendo dos operadores e do tipo do resultado a divisão pode ser feita de formas diferentes: divisão real, inteira ou resto da divisão inteira. Essas são consideradas operações binárias pois demandas dois operandos.
+</p>
+
+#### 3.10. Operação relacionais
+<p align="justify">
+São definidas as quatro operações aritméticas: adição, subtração, multiplicação e divisão. Dependendo dos operadores e do tipo do resultado a divisão pode ser feita de formas diferentes: divisão real, inteira ou resto da divisão inteira. Essas são consideradas operações binárias pois demandas dois operandos.
+</p>
