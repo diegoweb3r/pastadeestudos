@@ -138,12 +138,28 @@ As variáveis utilizadas devem ser escritas de modo claro, inteligível. Em por 
 Atribuição é a operação que permite armazenar um valor em uma variável. Para essa operação, utiliza-se a seta a esquerda, sendo o nome da variável o escrito a esquerda e o valor a ser atribuído, escrito a direita.
 </p>
 
-#### 3.10.1 Operação aritméticas
+#### 3.10.2 Operação aritméticas
 <p align="justify">
 São definidas as quatro operações aritméticas: adição, subtração, multiplicação e divisão. Dependendo dos operadores e do tipo do resultado a divisão pode ser feita de formas diferentes: divisão real, inteira ou resto da divisão inteira. Essas são consideradas operações binárias pois demandas dois operandos.
 </p>
 
-#### 3.10. Operação relacionais
+#### 3.10.3 Operação relacionais
 <p align="justify">
-São definidas as quatro operações aritméticas: adição, subtração, multiplicação e divisão. Dependendo dos operadores e do tipo do resultado a divisão pode ser feita de formas diferentes: divisão real, inteira ou resto da divisão inteira. Essas são consideradas operações binárias pois demandas dois operandos.
+As operações relacionais permitem efetuar comparações entre duas variáveis. Essas operações são utilizadas em estruturas condicionais e em repetitivas e todo resultado so pode ser true ou false. 
+</p>
+
+#### 3.10.4 Operação lógicas
+<p align="justify">
+São operações efetuadas com os valores booleanos resultando em valores booleanos. Cada operador lógico tem sua tabela verdade com not, and e or. Not significa a negação, ou seja, a inversão, já o and realiza teste simultâneo, e o or basta que uma das duas seja true. 
+</p>
+
+#### 3.10.5 Expressões
+<p align="justify">
+Toda expressão possuem um ou mais operandos e uma expressão com diversos operandos deve ser avaliada de acordo com a procedência dos operandos envolvidos. A ordem é: Troca de sinal > *, /, mod, div na ordem que aparecem > + e -.
+Na matemática as expressões podem ser agrupada com chaves, colchetes e parênteses, mas na programação serão aceitos somente os parenteses. No caso dos operadores lógicos a ordem é not, and e or.
+</p>
+
+### 3.11 Sub-rotinas predefinidas
+<p align="justify">
+Pode ser necessário a utilização de operações matemáticas conhecidas como seno e logaritmo. 
 </p>
