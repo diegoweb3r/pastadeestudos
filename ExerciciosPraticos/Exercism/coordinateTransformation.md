@@ -152,6 +152,17 @@ const result = moveCoordinatesRight2Px(4, 8);
 // result => [6, 8]
 ```
 
+### 💡 Solution
+
+```javascript
+export function translate2d(dx, dy) {
+    return function moveCoordinates(x, y){
+      let results = [x + dx, y + dy]
+      return results;
+    }
+}
+```
+
 #### Task 2 - Implement the scale2d function
 
 <p align="justify">
@@ -172,6 +183,17 @@ const result = doubleScale(6, -3);
 // result => [12, -6]
 ```
 
+### 💡 Solution
+
+```javascript
+export function scale2d(sx, sy) {
+      return function moveCoordinates(x, y){
+      let results = [x * sx, y * sy]
+      return results;
+    }
+};
+```
+
 #### Task 3 - Compose transformation functions
 
 <p align="justify">
@@ -187,6 +209,22 @@ const composedTransformations = composeTransform(
 );
 const result = composedTransformations(0, 1);
 // result => [4, 2]
+```
+
+### 💡 Solution
+
+```javascript
+export function composeTransform(f, g) {
+  return function(x, y) {
+    const moveCoordinatesRight2Px = f(x, y);
+
+    const doubleCoordinates = g(
+      moveCoordinatesRight2Px[0],
+      moveCoordinatesRight2Px[1]
+    );
+    return doubleCoordinates;
+  };
+}
 ```
 
 #### Task 4 - Implement the memoizeTransform function
@@ -207,36 +245,9 @@ memoizedScale(4, 3); // => [12, 9], this is computed since it hasn't been comput
 memoizedScale(4, 3); // => [12, 9], this is remembered, since it was computed already
 ```
 
-### Solução
+### 💡 Solution
 
-```
-export function translate2d(dx, dy) {
-    return function moveCoordinates(x, y){
-      let results = [x + dx, y + dy]
-      return results;
-    }
-}
-
-export function scale2d(sx, sy) {
-      return function moveCoordinates(x, y){
-      let results = [x * sx, y * sy]
-      return results;
-    }
-};
-
-
-export function composeTransform(f, g) {
-  return function(x, y) {
-    const moveCoordinatesRight2Px = f(x, y);
-
-    const doubleCoordinates = g(
-      moveCoordinatesRight2Px[0],
-      moveCoordinatesRight2Px[1]
-    );
-    return doubleCoordinates;
-  };
-}
-
+```javascript
 export function memoizeTransform(f) {
   // To narrow the type of the return variable, add `/** @type {[number, number]} */` above it.
     let lastX = null;
@@ -253,5 +264,4 @@ export function memoizeTransform(f) {
       return lastResult;
   };
 }
-
 ```

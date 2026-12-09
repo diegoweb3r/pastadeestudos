@@ -1,3 +1,4 @@
+
 # High Score Board
 
 ### Instructions
@@ -188,6 +189,18 @@ createScoreBoard();
 // returns an object with one initial entry
 ```
 
+### 💡 Solution
+
+```javascript
+export function createScoreBoard() {
+  const highScoreBoard = {
+    "The Best Ever": 1000000
+  };
+
+  return highScoreBoard;
+}
+```
+
 #### Task 2 - Add a player
 
 <p align="justify">
@@ -205,6 +218,15 @@ The function returns the same score board object that was passed in after adding
 ```javascript
 addPlayer({ 'Dave Thomas': 0 }, 'José Valim', 486373);
 // => {'Dave Thomas': 0, 'José Valim': 486373}
+```
+
+### 💡 Solution
+
+```javascript
+export function addPlayer(scoreBoard, player, score) {
+  scoreBoard[player] = score
+  return scoreBoard;
+}
 ```
 
 #### Task 3 - Remove a player
@@ -228,6 +250,16 @@ removePlayer({ 'Dave Thomas': 0 }, 'Rose Fanaras');
 // => { 'Dave Thomas': 0 }
 ```
 
+### 💡 Solution
+
+```javascript
+export function removePlayer(scoreBoard, player) {
+  delete scoreBoard[player];
+
+  return scoreBoard;
+}
+```
+
 #### Task 4 - Update a player's score
 
 <p align="justify">
@@ -245,6 +277,17 @@ The function should return the score board after the update was done.
 ```javascript
 updateScore({ 'Freyja Ćirić': 12771008 }, 'Freyja Ćirić', 73);
 // => {"Freyja Ćirić", 12771081}
+```
+
+### 💡 Solution
+
+```javascript
+export function updateScore(scoreBoard, player, points) {
+  let newScore = scoreBoard[player] + points;
+  scoreBoard[player] = newScore;
+
+  return scoreBoard
+}
 ```
 
 #### Task 5 - Apply the Monday bonus
@@ -268,35 +311,9 @@ applyMondayBonus(scoreBoard);
 // => { 'Dave Thomas': 144, 'Freyja Ćirić': 639, 'José Valim'
 ```
 
-### Solução
+### 💡 Solution
 
-```export function createScoreBoard() {
-  const highScoreBoard = {
-    "The Best Ever": 1000000
-  };
-
-  return highScoreBoard;
-}
-
-
-export function addPlayer(scoreBoard, player, score) {
-  scoreBoard[player] = score
-  return scoreBoard;
-}
-
-export function removePlayer(scoreBoard, player) {
-  delete scoreBoard[player];
-
-  return scoreBoard;
-}
-
-export function updateScore(scoreBoard, player, points) {
-  let newScore = scoreBoard[player] + points;
-  scoreBoard[player] = newScore;
-
-  return scoreBoard
-}
-
+```javascript
 export function applyMondayBonus(scoreBoard) {
   for (let key in scoreBoard){
     scoreBoard[key] += 100;

@@ -1,3 +1,4 @@
+
 # Amusement Park
 
 ### Instructions
@@ -118,6 +119,20 @@ createVisitor('Verena Nardi', 45, 'H32AZ123');
 
 </p>
 
+### 💡 Solution
+
+```javascript
+export function createVisitor(name, age, ticketId) {
+  const visitor = {
+    name: name,
+    age: age,
+    ticketId:ticketId
+  };
+
+  return visitor;
+}
+```
+
 #### Task 2 - Revoke a ticket
 
 <p align="justify">
@@ -138,6 +153,15 @@ revokeTicket(visitor);
 ```
 
 </p>
+
+### 💡 Solution
+
+```javascript
+export function revokeTicket(visitor) {
+  visitor.ticketId = null;
+  return visitor;
+}
+```
 
 #### Task 3 - Check the ticket status
 
@@ -171,6 +195,20 @@ ticketStatus(tickets, '23LA9T41');
 
 </p>
 
+### 💡 Solution
+
+```javascript
+export function ticketStatus(tickets, ticketId) {
+  if(tickets[ticketId] === null){
+      return 'not sold'
+  } else if(tickets[ticketId] === undefined){
+    return 'unknown ticket id'
+  } else{
+    return 'sold to ' + tickets[ticketId];
+  };
+}
+```
+
 #### Task 4 - Simplify the ticket status
 
 <p align="justify">
@@ -199,6 +237,18 @@ simpleTicketStatus(tickets, 'RE90VAW7');
 ```
 
 </p>
+
+### 💡 Solution
+
+```javascript
+export function simpleTicketStatus(tickets, ticketId) {
+    if(tickets[ticketId] === null || tickets[ticketId] === undefined){
+      return 'invalid ticket !!!'
+    }else{
+    return tickets[ticketId];
+  };
+}
+```
 
 #### Task 5 - Determine the GTC version
 
@@ -234,42 +284,9 @@ gtcVersion(visitorOld);
 
 </p>
 
-### Solução
+### 💡 Solution
 
-```
-export function createVisitor(name, age, ticketId) {
-  const visitor = {
-    name: name,
-    age: age,
-    ticketId:ticketId
-  };
-
-  return visitor;
-}
-
-export function revokeTicket(visitor) {
-  visitor.ticketId = null;
-  return visitor;
-}
-
-export function ticketStatus(tickets, ticketId) {
-  if(tickets[ticketId] === null){
-      return 'not sold'
-  } else if(tickets[ticketId] === undefined){
-    return 'unknown ticket id'
-  } else{
-    return 'sold to ' + tickets[ticketId];
-  };
-}
-
-export function simpleTicketStatus(tickets, ticketId) {
-    if(tickets[ticketId] === null || tickets[ticketId] === undefined){
-      return 'invalid ticket !!!'
-    }else{
-    return tickets[ticketId];
-  };
-}
-
+```javascript
 export function gtcVersion(visitor) {
   return visitor.gtc?.version;
 }

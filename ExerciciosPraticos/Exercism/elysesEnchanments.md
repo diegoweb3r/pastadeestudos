@@ -1,3 +1,4 @@
+
 # Elyse's Enchantments
 
 ### Instructions
@@ -184,6 +185,14 @@ getItem([1, 2, 4, 1], position);
 // => 4
 ```
 
+### 💡 Solution
+
+```javascript
+export function getItem(cards, position) {
+  return cards[position];
+}
+```
+
 #### Task 2 - Set an Item
 
 <p align="justify">
@@ -197,6 +206,14 @@ const position = 2;
 const replacementCard = 6;
 setItem([1, 2, 4, 1], position, replacementCard);
 // => [1, 2, 6, 1]
+```
+
+### 💡 Solution
+
+```javascript
+export function getItem(cards, position) {
+  return cards[position];
+}
 ```
 
 #### Task 3 - Insert an Item at the Top
@@ -213,6 +230,14 @@ insertItemAtTop([5, 9, 7, 1], newCard);
 // => [5, 9, 7, 1, 8]
 ```
 
+### 💡 Solution
+
+```javascript
+export function getItem(cards, position) {
+  return cards[position];
+}
+```
+
 #### Task 4 - Remove an Item
 
 <p align="justify">
@@ -227,6 +252,15 @@ removeItem([3, 2, 6, 4, 8], position);
 // => [3, 2, 4, 8]
 ```
 
+### 💡 Solution
+
+```javascript
+export function removeItem(cards, position) {
+  cards.splice(position, 1);
+  return cards;
+}
+```
+
 #### Task 5 - Remove an Item from the Top
 
 <p align="justify">
@@ -238,6 +272,15 @@ Make a card disappear by removing the card at the top of the stack. Return the a
 ```javascript
 removeItemFromTop([3, 2, 6, 4, 8]);
 // => [3, 2, 6, 4]
+```
+
+### 💡 Solution
+
+```javascript
+export function removeItemFromTop(cards) {
+  cards.pop();
+  return cards;
+}
 ```
 
 #### Task 6 - Insert an Item at the Bottom
@@ -254,6 +297,15 @@ insertItemAtBottom([5, 9, 7, 1], newCard);
 // => [8, 5, 9, 7, 1]
 ```
 
+### 💡 Solution
+
+```javascript
+export function insertItemAtBottom(cards, newCard) {
+  cards.unshift(newCard);
+  return cards;
+}
+```
+
 #### Task 7 - Remove an Item from the Bottom
 
 <p align="justify">
@@ -265,6 +317,15 @@ Make a card disappear by removing the card at the bottom of the stack. Return th
 ```javascript
 removeItemAtBottom([8, 5, 9, 7, 1]);
 // => [5, 9, 7, 1]
+```
+
+### 💡 Solution
+
+```javascript
+export function removeItemAtBottom(cards) {
+  cards.shift();
+  return cards;
+}
 ```
 
 #### Task 8 - Check the Size of the Stack
@@ -281,41 +342,9 @@ checkSizeOfStack([3, 2, 6, 4, 8], stackSize);
 // => false
 ```
 
-### Solução
+### 💡 Solution
 
-```
-export function getItem(cards, position) {
-  return cards[position];
-}
-
-export function getItem(cards, position) {
-  return cards[position];
-}
-
-export function getItem(cards, position) {
-  return cards[position];
-}
-
-export function removeItem(cards, position) {
-  cards.splice(position, 1);
-  return cards;
-}
-
-export function removeItemFromTop(cards) {
-  cards.pop();
-  return cards;
-}
-
-export function insertItemAtBottom(cards, newCard) {
-  cards.unshift(newCard);
-  return cards;
-}
-
-export function removeItemAtBottom(cards) {
-  cards.shift();
-  return cards;
-}
-
+```javascript
 export function checkSizeOfStack(cards, stackSize) {
   return cards.length == stackSize
   

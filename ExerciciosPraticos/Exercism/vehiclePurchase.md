@@ -1,3 +1,4 @@
+
 # Vehicle Purchase
 
 ### Instructions
@@ -136,6 +137,18 @@ needsLicense('bike');
 // => false
 ```
 
+### 💡 Solution
+
+```javascript
+export function needsLicense(kind) {
+  if (kind == 'car' || kind == 'truck'){
+    return true
+  } else{
+    return false
+  };
+}
+```
+
 ### Task 2 - Choose Between Two Vehicles
 
 <p align="justify">
@@ -156,6 +169,18 @@ chooseVehicle('Wuling Hongguang', 'Toyota Corolla');
 
 chooseVehicle('Volkswagen Beetle', 'Volkswagen Golf');
 // => 'Volkswagen Beetle is clearly the better choice.'
+```
+
+### 💡 Solution
+
+```javascript
+export function chooseVehicle(option1, option2) {
+  if(option1 < option2){
+    return option1 + " is clearly the better choice."
+  } else{
+    return option2 + " is clearly the better choice."
+  };
+}
 ```
 
 ### Task 3 - Calculate the Resell Price
@@ -201,25 +226,9 @@ calculateResellPrice(1000, 15);
 // => 500
 ```
 
-### Solução
+### 💡 Solution
 
-```
-export function needsLicense(kind) {
-  if (kind == 'car' || kind == 'truck'){
-    return true
-  } else{
-    return false
-  };
-}
-
-export function chooseVehicle(option1, option2) {
-  if(option1 < option2){
-    return option1 + " is clearly the better choice."
-  } else{
-    return option2 + " is clearly the better choice."
-  };
-}
-
+```javascript
 export function calculateResellPrice(originalPrice, age) {
   if (age < 3){
     return originalPrice * 0.8;

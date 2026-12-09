@@ -1,3 +1,4 @@
+
 # Bird Watcher
 
 ### Instructions
@@ -91,6 +92,19 @@ totalBirdCount(birdsPerDay);
 // => 34
 ```
 
+### 💡 Solution
+
+```javascript
+export function totalBirdCount(birdsPerDay) {
+  let totalBirds = 0;
+  for (i = 0; i < birdsPerDay.length; i++){
+    totalBirds += birdsPerDay[i]
+    
+  };
+  return totalBirds;
+}
+```
+
 #### Task 2 - Calculate the Bird Count for a Specific Week
 
 <p align="justify">
@@ -110,6 +124,21 @@ birdsPerDay = [2, 5, 0, 7, 4, 1, 3, 0, 2, 5, 0, 1, 3, 1];
 
 birdsInWeek(birdsPerDay, 2);
 // => 12
+```
+
+### 💡 Solution
+
+```javascript
+export function birdsInWeek(birdsPerDay, week) {
+  let inicio = (week - 1 ) * 7;
+  let fim = (week - 1 ) * 7 + 7 - 1;
+  let totalBirds = 0;
+  for(inicio; inicio <= fim; inicio++ ){
+    totalBirds += birdsPerDay[inicio]
+    
+  };
+  return totalBirds;
+}
 ```
 
 #### Task 3 - Fix the Bird Count Log
@@ -133,29 +162,9 @@ fixBirdCountLog(birdsPerDay);
 // => [3, 5, 1, 7, 5, 1]
 ```
 
-### Solução
+### 💡 Solution
 
-```
-export function totalBirdCount(birdsPerDay) {
-  let totalBirds = 0;
-  for (i = 0; i < birdsPerDay.length; i++){
-    totalBirds += birdsPerDay[i]
-    
-  };
-  return totalBirds;
-}
-
-export function birdsInWeek(birdsPerDay, week) {
-  let inicio = (week - 1 ) * 7;
-  let fim = (week - 1 ) * 7 + 7 - 1;
-  let totalBirds = 0;
-  for(inicio; inicio <= fim; inicio++ ){
-    totalBirds += birdsPerDay[inicio]
-    
-  };
-  return totalBirds;
-}
-
+```javascript
 export function fixBirdCountLog(birdsPerDay) {
   for(i = 0; i < birdsPerDay.length; i += 2){
     birdsPerDay[i] += 1;

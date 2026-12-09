@@ -1,3 +1,4 @@
+
 # Elyse's Loops
 
 ### Instructions
@@ -77,6 +78,22 @@ cardTypeCheck([1, 2, 3, 4], cardType);
 // => 1
 ```
 
+### 💡 Solution
+
+```javascript
+export function cardTypeCheck(stack, card) {
+  // 🚨 Use .forEach
+  let count = 0;
+  stack.forEach((item) => {
+    if (item === card) {
+      count++;
+    }
+  });
+
+  return count;
+}
+```
+
 ### Task 2 - Count Odd or Even Cards
 
 For another trick, Elyse needs to know how many odd or even cards there are in her deck.
@@ -97,23 +114,9 @@ determineOddEvenCards([1, 2, 3, 1, 5, 6], false);
 // => 4
 ```
 
-### Solução
+### 💡 Solution
 
-```
-
-export function cardTypeCheck(stack, card) {
-  // 🚨 Use .forEach
-  let count = 0;
-  stack.forEach((item) => {
-    if (item === card) {
-      count++;
-    }
-  });
-
-  return count;
-}
-
-
+```javascript
 export function determineOddEvenCards(stack, type) {
   // 🚨 Use a `for...of` 
   let count = 0
@@ -124,5 +127,4 @@ export function determineOddEvenCards(stack, type) {
    }
   return count;
 }
-
 ```

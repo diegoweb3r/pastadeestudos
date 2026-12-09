@@ -1,3 +1,4 @@
+
 # Fun with Numbers
 
 ### Instructions
@@ -139,6 +140,14 @@ twoSum([1, 2, 3], [0, 7]);
 // 123 + 7 = 130
 ```
 
+### 💡 Solution
+
+```javascript
+export function twoSum(array1, array2) {
+  return Number(array1.join("")) + Number(array2.join(""));
+}
+```
+
 #### Task 2 - Lucky Numbers
 
 <p align="justify">Another game on the website is a little quiz called "Lucky Numbers". A user can enter a number and then sees whether the number belongs to some secret sequence or pattern. The sequence or pattern of the "lucky numbers" changes each month and each user only has a limited number of tries to guess it.</p>
@@ -153,6 +162,19 @@ luckyNumber(1441);
 
 luckyNumber(123);
 // => false
+```
+
+### 💡 Solution
+
+```javascript
+export function luckyNumber(value) {
+  let stringValue = String(value);
+  let separatedValue = stringValue.split("");
+  let reversedValue = separatedValue.reverse();
+  let joinedValue = reversedValue.join("");
+
+  return String(value) === joinedValue;
+}
 ```
 
 #### Task 3 - Error Message
@@ -184,22 +206,9 @@ errorMessage('abc');
 // => 'Must be a number besides 0'
 ```
 
-### Solução
+### 💡 Solution
 
-```
-export function twoSum(array1, array2) {
-  return Number(array1.join("")) + Number(array2.join(""));
-}
-
-export function luckyNumber(value) {
-  let stringValue = String(value);
-  let separatedValue = stringValue.split("");
-  let reversedValue = separatedValue.reverse();
-  let joinedValue = reversedValue.join("");
-
-  return String(value) === joinedValue;
-}
-
+```javascript
 export function errorMessage(input) {
   if (input === undefined || input === null || input === '') {
     return 'Required field';
@@ -213,5 +222,4 @@ export function errorMessage(input) {
 
   return '';
 }
-
 ```

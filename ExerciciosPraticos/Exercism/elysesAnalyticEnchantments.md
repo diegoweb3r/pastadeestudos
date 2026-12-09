@@ -1,3 +1,4 @@
+
 # Elyse's Enchantments
 
 ### Instructions
@@ -140,6 +141,14 @@ getCardPosition([9, 7, 3, 2], card);
 // => 3
 ```
 
+### 💡 Solution
+
+```javascript
+export function getCardPosition(stack, card) {
+  return stack.findIndex((item) => item == card);
+}
+```
+
 ### Task 2 - Check if Stack Includes Card
 
 <p align="justify">Elyse wants to determine if a card is present in the stack — in other words, if the stack contains a specific number.</p>
@@ -151,6 +160,14 @@ doesStackIncludeCard([2, 3, 4, 5], card);
 // => true
 ```
 
+### 💡 Solution
+
+```javascript
+export function doesStackIncludeCard(stack, card) {
+  return stack.includes(card);
+}
+```
+
 ### Task 3 - Check if Each Card is Even
 
 <p align="justify">Elyse wants to know if every card is even — in other words, if each number in the stack is an even number.</p>
@@ -158,6 +175,14 @@ doesStackIncludeCard([2, 3, 4, 5], card);
 ```javascript
 isEachCardEven([2, 4, 6, 7]);
 // => false
+```
+
+### 💡 Solution
+
+```javascript
+export function isEachCardEven(stack) {
+  return stack.every((item) => item % 2 == 0);
+}
 ```
 
 ### Task 4 - Check if Stack Includes an Odd Card
@@ -169,6 +194,14 @@ doesStackIncludeOddCard([3, 2, 6, 4, 8]);
 // => true
 ```
 
+### 💡 Solution
+
+```javascript
+export function doesStackIncludeOddCard(stack) {
+  return stack.some((item) => item % 2 !== 0);
+}
+```
+
 ### Task 5 - Get First Odd Card
 
 <p align="justify">Elyse wants to know the value of the first card that is odd.</p>
@@ -176,6 +209,14 @@ doesStackIncludeOddCard([3, 2, 6, 4, 8]);
 ```javascript
 getFirstOddCard([4, 2, 8, 7, 9]);
 // => 7
+```
+
+### 💡 Solution
+
+```javascript
+export function getFirstOddCard(stack) {
+  return stack.find((item) => item % 2 !== 0);
+}
 ```
 
 ### Task 6 - Get First Even Card Position
@@ -187,31 +228,10 @@ getFirstEvenCardPosition([5, 2, 3, 1]);
 // => 1
 ```
 
-### Solução
+### 💡 Solution
 
-```
-export function getCardPosition(stack, card) {
-  return stack.findIndex((item) => item == card);
-}
-
-export function doesStackIncludeCard(stack, card) {
-  return stack.includes(card);
-}
-
-export function isEachCardEven(stack) {
-  return stack.every((item) => item % 2 == 0);
-}
-
-export function doesStackIncludeOddCard(stack) {
-  return stack.some((item) => item % 2 !== 0);
-}
-
-export function getFirstOddCard(stack) {
-  return stack.find((item) => item % 2 !== 0);
-}
-
+```javascript
 export function getFirstEvenCardPosition(stack) {
  return stack.findIndex((item) => item % 2 == 0);
 }
-
 ```

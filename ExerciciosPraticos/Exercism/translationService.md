@@ -1,6 +1,9 @@
+
 # Translation Service
 
 ### Instructions
+
+### Introduction
 
 <p align="justify">
 
@@ -408,6 +411,16 @@ service.free("jIyajbe'");
 // => Promise<...> rejects Error("Not yet translated")
 ```
 
+### 💡 Solution
+
+```javascript
+free(text) {
+  return this.api.fetch(text).then((result) =>{
+     return result.translation;  
+  });
+}
+```
+
 #### Task 2 - Implement the batch translation method
 
 <p align="justify">
@@ -431,6 +444,25 @@ service.batch([]);
 // => Promise<...> rejects BatchIsEmpty()
 ```
 
+### 💡 Solution
+
+```javascript
+batch(texts) {
+  if (texts.length === 0) {
+    return Promise.reject(new BatchIsEmpty());
+  }
+
+  const result = Promise.all(
+    texts.map((text) => {
+      return this.free(text);
+    })
+  );
+
+  return result;
+    
+}
+```
+
 #### Task 3 - Implement the premium request method
 
 <p align="justify">
@@ -446,6 +478,27 @@ Implement a premium user method request(text), that requests a translation be ad
 ```javascript
 service.request("jIyajbe'");
 // => Promise<...> resolves (with nothing), can now be retrieved using the fetch API
+```
+
+### 💡 Solution
+
+```javascript
+request(text, i = 0) {
+  return new Promise((resolve, reject) =>{
+    this.api.request(text, (error) =>{
+      if(error){
+        if (i < 2){
+          return this.request(text, i + 1)
+            .then(resolve)
+            .catch(reject);
+        } else{
+          reject(error)
+        }
+      } else{
+        resolve(undefined)
+      }})
+  })
+}
 ```
 
 #### Task 4 - Implement the premium translation method
@@ -471,45 +524,9 @@ service.premium("'arlogh Qoylu'pu'?", 40);
 // => Promise<...> resolves "What time is it?"
 ```
 
-### Solução
+### 💡 Solution
 
-```
- free(text) {
-   return this.api.fetch(text).then((result) =>{
-      return result.translation;  
-    });
-  } 
-  batch(texts) {
-    if (texts.length === 0) {
-    return Promise.reject(new BatchIsEmpty());
-  }
-
-  const result = Promise.all(
-    texts.map((text) => {
-      return this.free(text);
-    })
-  );
-
-  return result;
-    
-  }
-  request(text, i = 0) {
-    return new Promise((resolve, reject) =>{
-      this.api.request(text, (error) =>{
-        if(error){
-          if (i < 2){
-            return this.request(text, i + 1)
-            .then(resolve)
-            .catch(reject);
-          } else{
-            reject(error)
-          }
-        } else{
-          resolve(undefined)
-        }})
-    })
-  }
-
+```javascript
 premium(text, minimumQuality) {
   return this.api.fetch(text)
     .then((result) => {

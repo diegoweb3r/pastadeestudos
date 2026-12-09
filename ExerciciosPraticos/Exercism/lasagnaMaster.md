@@ -1,5 +1,4 @@
 
-
 # Lasagna
 
 ### Instructions
@@ -182,6 +181,20 @@ cookingStatus();
 // => 'You forgot to set the timer.'
 ```
 
+### 💡 Solution
+
+```javascript
+export function cookingStatus(remainingTime) {
+  if (remainingTime <= 0){
+    return "Lasagna is done."
+  } else if(remainingTime > 0){
+    return "Not done, please wait."
+  } else{
+    return "You forgot to set the timer."
+  }
+}
+```
+
 #### Task 2 - Estimate the preparation time
 
 <p align="justify">
@@ -201,6 +214,18 @@ preparationTime(layers);
 // => 12
 ```
 
+### 💡 Solution
+
+```javascript
+export function preparationTime(layers, timePerLayer) {
+  if (timePerLayer > 0){
+    return (layers.length) * timePerLayer;
+  } else {
+    return (layers.length) * 2;
+  }
+}
+```
+
 #### Task 3 - Calculate the quantities
 
 <p align="justify">
@@ -214,6 +239,25 @@ Define the function quantities that takes an array of layers as a parameter. The
 ```javascript
 quantities(['sauce', 'noodles', 'sauce', 'meat', 'mozzarella', 'noodles']);
 // => { noodles: 100, sauce: 0.4 }
+```
+
+### 💡 Solution
+
+```javascript
+export function quantities(ingredients) {
+  const sauces = ingredients.filter( item => item === "sauce").length;
+  const noodles = ingredients.filter( item => item === "noodles").length;
+
+  const saucesQuantity = sauces * 0.2;
+  const noodlesQuantity = noodles * 50;
+
+  const ingredientQuantity = {
+    noodles: noodlesQuantity,
+    sauce: saucesQuantity
+  }
+
+  return ingredientQuantity;
+}
 ```
 
 #### Task 4 - Add the secret ingredient
@@ -235,6 +279,15 @@ addSecretIngredient(friendsList, myList);
 
 console.log(myList);
 // => ['noodles', 'meat', 'sauce', 'mozzarella', 'kampot pepper']
+```
+
+### 💡 Solution
+
+```javascript
+export function addSecretIngredient(friendsList, myList) {
+  const secretIngredient = friendsList[friendsList.length - 1];
+  myList.push(secretIngredient)
+}
 ```
 
 #### Task 5 - Scale the recipe
@@ -279,48 +332,9 @@ console.log(recipe);
 // };
 ```
 
-### Solução
+### 💡 Solution
 
-```
-export function cookingStatus(remainingTime) {
-  if (remainingTime <= 0){
-    return "Lasagna is done."
-  } else if(remainingTime > 0){
-    return "Not done, please wait."
-  } else{
-    return "You forgot to set the timer."
-  }
-}
-
-
-export function preparationTime(layers, timePerLayer) {
-  if (timePerLayer > 0){
-    return (layers.length) * timePerLayer;
-  } else {
-    return (layers.length) * 2;
-  }
-}
-
-export function quantities(ingredients) {
-  const sauces = ingredients.filter( item => item === "sauce").length;
-  const noodles = ingredients.filter( item => item === "noodles").length;
-
-  const saucesQuantity = sauces * 0.2;
-  const noodlesQuantity = noodles * 50;
-
-  const ingredientQuantity = {
-    noodles: noodlesQuantity,
-    sauce: saucesQuantity
-  }
-
-  return ingredientQuantity;
-}
-
-export function addSecretIngredient(friendsList, myList) {
-  const secretIngredient = friendsList[friendsList.length - 1];
-  myList.push(secretIngredient)
-}
-
+```javascript
 export function scaleRecipe(recipe, portions) {
   const portion = portions / 2;
   const newScaledRecipe = {};
@@ -332,4 +346,3 @@ export function scaleRecipe(recipe, portions) {
   
 }
 ```
-

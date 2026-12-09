@@ -1,3 +1,4 @@
+
 # Annalyn's Infiltration
 
 ### Instructions
@@ -42,6 +43,18 @@ canExecuteFastAttack(knightIsAwake);
 // => false
 ```
 
+### 💡 Solution
+
+```javascript
+export function canExecuteFastAttack(knightIsAwake) {
+  if(knightIsAwake){
+    return false;
+  } else{
+    return true;
+  };
+}
+```
+
 #### Task 2 - Determine if spying is available
 
 <p align="justify">
@@ -58,6 +71,18 @@ canSpy(knightIsAwake, archerIsAwake, prisonerIsAwake);
 // => true
 ```
 
+### 💡 Solution
+
+```javascript
+export function canSpy(knightIsAwake, archerIsAwake, prisonerIsAwake) {
+  if(knightIsAwake || archerIsAwake || prisonerIsAwake){
+    return true;
+  } else{
+    return false;
+  };
+}
+```
+
 #### Task 3 - Determine if the prisoner can be signalled
 
 <p align="justify">
@@ -71,6 +96,18 @@ const archerIsAwake = false;
 const prisonerIsAwake = true;
 canSignalPrisoner(archerIsAwake, prisonerIsAwake);
 // => true
+```
+
+### 💡 Solution
+
+```javascript
+export function canSignalPrisoner(archerIsAwake, prisonerIsAwake) {
+  if(!archerIsAwake && prisonerIsAwake){
+    return true;
+  } else{
+    return false;
+  };
+}
 ```
 
 #### Task 4 - Determine if the prisoner can be freed
@@ -90,33 +127,9 @@ canFreePrisoner(knightIsAwake, archerIsAwake, prisonerIsAwake, petDogIsPresent);
 // => false
 ```
 
-### Solução
+### 💡 Solution
 
 ```javascript
-export function canExecuteFastAttack(knightIsAwake) {
-  if(knightIsAwake){
-    return false;
-  } else{
-    return true;
-  };
-}
-
-export function canSpy(knightIsAwake, archerIsAwake, prisonerIsAwake) {
-  if(knightIsAwake || archerIsAwake || prisonerIsAwake){
-    return true;
-  } else{
-    return false;
-  };
-}
-
-export function canSignalPrisoner(archerIsAwake, prisonerIsAwake) {
-  if(!archerIsAwake && prisonerIsAwake){
-    return true;
-  } else{
-    return false;
-  };
-}
-
 export function canFreePrisoner(
   knightIsAwake,
   archerIsAwake,

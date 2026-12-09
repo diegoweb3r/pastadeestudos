@@ -1,3 +1,4 @@
+
 # Mixed Juices
 
 ### Instructions
@@ -121,6 +122,31 @@ timeToMixJuice('Berries & Lime');
 // => 2.5
 ```
 
+### 💡 Solution
+
+```javascript
+export function timeToMixJuice(name) {
+  switch(name){
+    case "Pure Strawberry Joy":
+      return 0.5;
+    case "Energizer":
+      return 1.5;
+      
+    case "Green Garden":
+      return 1.5;
+      
+    case "Tropical Island":
+      return 3;
+      
+    case "All or Nothing":
+      return 5;
+      
+    default:
+      return 2.5;
+  }
+}
+```
+
 #### Task 2 - Calculate the Number of Limes to Cut
 
 <p align="justify">
@@ -152,6 +178,24 @@ limesToCut(25, ['small', 'small', 'large', 'medium', 'small']);
 // => 4
 ```
 
+### 💡 Solution
+
+```javascript
+export function limesToCut(wedgesNeeded, limes) {
+  let wedgesCut = 0;
+  let i = 0;
+  while (wedgesCut < wedgesNeeded && i < limes.length) {
+    switch(limes[i]){
+      case "small":  wedgesCut+= 6; break;
+      case "medium": wedgesCut+=  8; break;
+      case "large":  wedgesCut+= 10; break;
+    }
+     i++;
+  }
+  return i;
+}
+```
+
 #### Task 3 - Calculate the Remaining Orders
 
 <p align="justify">
@@ -177,44 +221,9 @@ remainingOrders(5, ['Energizer', 'All or Nothing', 'Green Garden']);
 // => ['Green Garden']
 ```
 
-### Solução
+### 💡 Solution
 
-```
-export function timeToMixJuice(name) {
-  switch(name){
-    case "Pure Strawberry Joy":
-      return 0.5;
-    case "Energizer":
-      return 1.5;
-      
-    case "Green Garden":
-      return 1.5;
-      
-    case "Tropical Island":
-      return 3;
-      
-    case "All or Nothing":
-      return 5;
-      
-    default:
-      return 2.5;
-  }
-}
-
-export function limesToCut(wedgesNeeded, limes) {
-  let wedgesCut = 0;
-  let i = 0;
-  while (wedgesCut < wedgesNeeded && i < limes.length) {
-    switch(limes[i]){
-      case "small":  wedgesCut+= 6; break;
-      case "medium": wedgesCut+=  8; break;
-      case "large":  wedgesCut+= 10; break;
-    }
-     i++;
-  }
-  return i;
-}
-
+```javascript
 export function remainingOrders(timeLeft, orders) {
 let i = 0;
   while (timeLeft > 0 && i < orders.length) {
@@ -223,5 +232,4 @@ let i = 0;
   }
   return orders.slice(i)
   }
-
 ```

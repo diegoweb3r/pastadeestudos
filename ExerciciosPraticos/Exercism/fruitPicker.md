@@ -1,3 +1,4 @@
+
 # Fruit Picker
 
 ### Instructions
@@ -55,6 +56,15 @@ onSuccess();
 
 </p>
 
+### 💡 Solution
+
+```javascript
+export function onSuccess() {
+    notify({ message: 'SUCCESS' });
+  
+}
+```
+
 #### Task 2 - Define the onError callback function
 
 <p align="justify">
@@ -67,6 +77,15 @@ onError();
 ```
 
 </p>
+
+### 💡 Solution
+
+```javascript
+export function onError() {
+  notify({ message: 'ERROR' });
+
+}
+```
 
 #### Task 3 - Implement the orderFromGrocer function
 
@@ -94,6 +113,14 @@ orderFromGrocer(
 
 </p>
 
+### 💡 Solution
+
+```javascript
+export function orderFromGrocer(query, onSuccessCallback, onErrorCallback) {
+    order(query, onSuccess, onError);
+}
+```
+
 #### Task 4 - Define the postOrder helper function
 
 <p align="justify">
@@ -107,22 +134,9 @@ postOrder('peach', 100);
 
 </p>
 
-### Solução
+### 💡 Solution
 
-```export function onSuccess() {
-    notify({ message: 'SUCCESS' });
-  
-}
-
-export function onError() {
-  notify({ message: 'ERROR' });
-
-}
-
-export function orderFromGrocer(query, onSuccessCallback, onErrorCallback) {
-    order(query, onSuccess, onError);
-}
-
+```javascript
 export function postOrder(variety, quantity) {
  const query = {
     variety,

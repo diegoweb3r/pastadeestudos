@@ -1,5 +1,4 @@
 
-
 # Playlist
 
 ### Instructions
@@ -95,6 +94,16 @@ removeDuplicates(playlist);
 //=> ['Court and Spark - Joni Mitchell', 'Big Yellow Taxi - Joni Mitchell']
 ```
 
+### 💡 Solution
+
+```javascript
+export function removeDuplicates(playlist) {
+  const set = new Set(playlist);
+  playlist = Array.from(set);
+  return playlist;
+}
+```
+
 #### Task 2 - Check if a track exists
 
 <p align="justify">
@@ -116,6 +125,15 @@ hasTrack(playlist, 'Walking in the Rain - Grace Jones');
 //=> false
 ```
 
+### 💡 Solution
+
+```javascript
+export function hasTrack(playlist, track) {
+  const set = new Set(playlist);
+  return set.has(track);
+}
+```
+
 #### Task 3 - Add a track
 
 <p align="justify">
@@ -132,6 +150,18 @@ addTrack(playlist, 'Atomic Dog - George Clinton');
 
 addTrack(playlist, 'Selma - Bijelo Dugme');
 //=> ['Selma - Bijelo Dugme', 'Atomic Dog - George Clinton']
+```
+
+### 💡 Solution
+
+```javascript
+export function addTrack(playlist, track) {
+  const set = new Set(playlist);
+  set.add(track);
+  playlist = Array.from(set);
+
+  return playlist;
+}
 ```
 
 #### Task 4 - Delete a track
@@ -155,6 +185,18 @@ deleteTrack(playlist, 'I Feel the Magic - Belinda Carlisle');
 //=> ['After the Fall - Klaus Nomi']
 ```
 
+### 💡 Solution
+
+```javascript
+export function deleteTrack(playlist, track) {
+  const set = new Set(playlist);
+  set.delete(track);
+  playlist = Array.from(set);
+
+  return playlist;
+}
+```
+
 #### Task 5 - List unique artists
 
 <p align="justify">
@@ -174,36 +216,9 @@ listArtists(playlist);
 //=> ['Portishead', 'Devendra Banhart']
 ```
 
-### Solução
+### 💡 Solution
 
-```
-export function removeDuplicates(playlist) {
-  const set = new Set(playlist);
-  playlist = Array.from(set);
-  return playlist;
-}
-
-export function hasTrack(playlist, track) {
-  const set = new Set(playlist);
-  return set.has(track);
-}
-
-export function addTrack(playlist, track) {
-  const set = new Set(playlist);
-  set.add(track);
-  playlist = Array.from(set);
-
-  return playlist;
-}
-
-export function deleteTrack(playlist, track) {
-  const set = new Set(playlist);
-  set.delete(track);
-  playlist = Array.from(set);
-
-  return playlist;
-}
-
+```javascript
 export function listArtists(playlist) {
   const set = new Set;
   for (const track of playlist){
@@ -215,4 +230,3 @@ export function listArtists(playlist) {
   
 }
 ```
-

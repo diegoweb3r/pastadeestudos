@@ -1,3 +1,4 @@
+
 # Poetry Club Door Policy
 
 ### Instructions
@@ -121,6 +122,14 @@ frontDoorResponse('Stands so high');
 // => "S"
 ```
 
+### 💡 Solution
+
+```javascript
+export function frontDoorResponse(line) {
+  return line[0];
+}
+```
+
 #### Task 2 - Determine the front door password
 
 <p align="justify">
@@ -137,6 +146,14 @@ frontDoorPassword('SHIRE');
 
 frontDoorPassword('shire');
 // => "Shire"
+```
+
+### 💡 Solution
+
+```javascript
+export function frontDoorPassword(word) {
+  return word[0].toUpperCase() + word.slice(1).toLowerCase();
+}
 ```
 
 #### Task 3 - Determine the back door response
@@ -175,6 +192,14 @@ backDoorResponse('Stands so high   ');
 // => "h"
 ```
 
+### 💡 Solution
+
+```javascript
+export function backDoorResponse(line) {
+ return line.trim().at(-1);
+}
+```
+
 #### Task 4 - Determine the back door password
 
 <p align="justify">
@@ -190,21 +215,9 @@ backDoorPassword('horse');
 // => "Horse, please"
 ```
 
-### Solução
+### 💡 Solution
 
-```
-export function frontDoorResponse(line) {
-  return line[0];
-}
-
-export function frontDoorPassword(word) {
-  return word[0].toUpperCase() + word.slice(1).toLowerCase();
-}
-
-export function backDoorResponse(line) {
- return line.trim().at(-1);
-}
-
+```javascript
 export function backDoorPassword(word) {
   return word[0].toUpperCase() + word.slice(1).toLowerCase() + ", please"
 }

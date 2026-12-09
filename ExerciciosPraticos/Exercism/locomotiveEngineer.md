@@ -1,3 +1,4 @@
+
 # Locomotive Engineer
 
 ### Instructions
@@ -119,6 +120,14 @@ getListOfWagons(1, 7, 12, 3, 14, 8, 5);
 // => [1, 7, 12, 3, 14, 8, 5]
 ```
 
+### 💡 Solution
+
+```javascript
+export function getListOfWagons(...wagons) {
+  return wagons;
+}
+```
+
 ### Task 2 - Fix List of Wagons
 
 <p align="justify">At this point, you are starting to get a feel for the data and how it's used in the logistics program. The ID system always assigns the locomotive an ID of 1, with the remainder of the wagons in the train assigned a randomly chosen ID greater than 1.</p>
@@ -136,6 +145,18 @@ fixListOfWagons(eachWagonsID);
 // => [1, 7, 4, 12, 6, 3, 13, 2, 5]
 ```
 
+### 💡 Solution
+
+```javascript
+export function fixListOfWagons(ids) {
+  const wagons = [...ids];
+  const wagonsToBottom = wagons.slice(0,2);
+  const wagonsToTop = wagons.slice(2);
+  const newWagonsOrder = [...wagonsToTop, ...wagonsToBottom];
+  return newWagonsOrder;
+}
+```
+
 ### Task 3 - Correct List of Wagons
 
 <p align="justify">Uh-oh. Some wagons seem to have gone missing.</p>
@@ -151,6 +172,19 @@ missingWagons = [3, 17, 6, 15];
 
 correctListOfWagons(eachWagonsID, missingWagons);
 // => [1, 3, 17, 6, 15, 5, 20, 7, 4, 8]
+```
+
+### 💡 Solution
+
+```javascript
+export function correctListOfWagons(ids, missingWagons) {
+  const wagons = [...ids];
+  const missingWagonsToFix = [...missingWagons];
+  const firstId =  wagons.slice(0, 1);
+  const restWagons = wagons.slice(1);
+  const newOrder = [...firstId, ...missingWagonsToFix, ...restWagons];
+  return newOrder;
+}
 ```
 
 ### Task 4 - Extend Route Information
@@ -176,6 +210,15 @@ extendRouteInformation(route, moreRouteInformation);
 // => {from: "Berlin", to: "Hamburg", length: "100", speed: "50"}
 ```
 
+### 💡 Solution
+
+```javascript
+export function extendRouteInformation(information, additional) {
+  let newRouteInformation = {...information, ...additional};
+  return newRouteInformation;
+}
+```
+
 ### Task 5 - Separate Time of Arrival
 
 <p align="justify">Your friend has noticed that they don't need the arrival time in the routing information. Therefore, your friend would like you to separate the arrival time from the routing information.</p>
@@ -194,40 +237,12 @@ separateTimeOfArrival(routeInformation);
 // => ["10:10", {from: "Berlin", to: "Hamburg", length: "100"}]
 ```
 
-### Solução
+### 💡 Solution
 
-```
-export function getListOfWagons(...wagons) {
-  return wagons;
-}
-
-export function fixListOfWagons(ids) {
-  const wagons = [...ids];
-  const wagonsToBottom = wagons.slice(0,2);
-  const wagonsToTop = wagons.slice(2);
-  const newWagonsOrder = [...wagonsToTop, ...wagonsToBottom];
-  return newWagonsOrder;
-}
-
-export function correctListOfWagons(ids, missingWagons) {
-  const wagons = [...ids];
-  const missingWagonsToFix = [...missingWagons];
-  const firstId =  wagons.slice(0, 1);
-  const restWagons = wagons.slice(1);
-  const newOrder = [...firstId, ...missingWagonsToFix, ...restWagons];
-  return newOrder;
-}
-
-export function extendRouteInformation(information, additional) {
-  let newRouteInformation = {...information, ...additional};
-  return newRouteInformation;
-}
-
+```javascript
 export function separateTimeOfArrival(information) {
   const {timeOfArrival, ...otherInformation} = information;
   const newInformation = [timeOfArrival, otherInformation];
   return newInformation;
 }
-
-
 ```

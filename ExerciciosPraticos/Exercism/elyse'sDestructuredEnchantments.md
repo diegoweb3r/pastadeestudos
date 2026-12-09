@@ -1,3 +1,4 @@
+
 # Elyse's Destructured Enchantments
 
 ### Instructions
@@ -87,6 +88,15 @@ getFirstCard(deck);
 // => 5
 ```
 
+### 💡 Solution
+
+```javascript
+export function getFirstCard(deck) {
+  const [firstCard, secondCard, thirdCard] = deck;
+  return firstCard;
+}
+```
+
 ### Task 2 - Get Second Card
 
 <p align="justify">Elyse performs sleight of hand and summons the second card in the deck without using the <code>array[index]</code> or <code>.shift()</code>.</p>
@@ -96,6 +106,15 @@ const deck = [3, 2, 10, 6, 7];
 
 getSecondCard(deck);
 // => 2
+```
+
+### 💡 Solution
+
+```javascript
+export function getSecondCard(deck) {
+  const [firstCard, secondCard, thirdCard] = deck;
+  return secondCard;
+}
 ```
 
 ### Task 3 - Swap Two Cards
@@ -109,6 +128,17 @@ swapTwoCards(deck);
 // => [7, 10]
 ```
 
+### 💡 Solution
+
+```javascript
+export function swapTwoCards(deck) {
+  let [firstCard, secondCard] = deck;
+  [firstCard, secondCard] = [secondCard, firstCard];
+  const newDeck = [firstCard, secondCard];
+  return newDeck;
+}
+```
+
 ### Task 4 - Shift Three Cards Around
 
 <p align="justify">In order to perform some more sleight of hand, Elyse takes three cards and quickly moves the top card to the back, making the middle card the first card and the old bottom card the middle card. She doesn't need to call a single function.</p>
@@ -118,6 +148,17 @@ const deck = [2, 6, 10];
 
 shiftThreeCardsAround(deck);
 // => [6, 10, 2]
+```
+
+### 💡 Solution
+
+```javascript
+export function shiftThreeCardsAround(deck) {
+  let [topCard, middleCard, bottomCard] = deck;
+  [topCard, middleCard, bottomCard] = [middleCard, bottomCard, topCard];
+  const newDeck = [topCard, middleCard, bottomCard];
+  return newDeck;
+}
 ```
 
 ### Task 5 - Pick Named Pile
@@ -134,6 +175,16 @@ pickNamedPile({ chosen, disregarded });
 // => [5, 4]
 ```
 
+### 💡 Solution
+
+```javascript
+export function pickNamedPile(piles) {
+  // 🚨 Do NOT use piles.chosen or piles.disregarded.
+  const {chosen, disgregarded} = piles;
+  return chosen;
+}
+```
+
 ### Task 6 - Swap Named Piles
 
 <p align="justify">Unfortunately the observer keeps picking the "wrong" pile, but with some clever fast magic, Elyse renames the chosen pile to be disregarded and the disregarded pile to be the chosen pile. She doesn't need to call a single function.</p>
@@ -148,39 +199,9 @@ swapNamedPile({ chosen, disregarded });
 // => { chosen: [7, 10], disregarded: [5, 4] }
 ```
 
-### Solução
+### 💡 Solution
 
-```
-export function getFirstCard(deck) {
-  const [firstCard, secondCard, thirdCard] = deck;
-  return firstCard;
-}
-
-export function getSecondCard(deck) {
-  const [firstCard, secondCard, thirdCard] = deck;
-  return secondCard;
-}
-
-export function swapTwoCards(deck) {
-  let [firstCard, secondCard] = deck;
-  [firstCard, secondCard] = [secondCard, firstCard];
-  const newDeck = [firstCard, secondCard];
-  return newDeck;
-}
-
-export function shiftThreeCardsAround(deck) {
-  let [topCard, middleCard, bottomCard] = deck;
-  [topCard, middleCard, bottomCard] = [middleCard, bottomCard, topCard];
-  const newDeck = [topCard, middleCard, bottomCard];
-  return newDeck;
-}
-
-export function pickNamedPile(piles) {
-  // 🚨 Do NOT use piles.chosen or piles.disregarded.
-  const {chosen, disgregarded} = piles;
-  return chosen;
-}
-
+```javascript
 export function swapNamedPile(piles) {
   // 🪄 Don't break the magic.
   // 🚨 Do NOT use piles.chosen or piles.disregarded.
@@ -188,5 +209,4 @@ export function swapNamedPile(piles) {
   const {chosen: disregarded, disregarded: chosen} = piles;
   return { chosen, disregarded };
 }
-
 ```

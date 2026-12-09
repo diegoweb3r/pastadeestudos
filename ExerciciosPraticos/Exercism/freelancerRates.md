@@ -1,3 +1,4 @@
+
 # Freelancer Rates
 
 ### Instructions
@@ -119,6 +120,14 @@ The day rate does not need to be rounded or changed to a "fixed" precision.
 
 </p>
 
+### 💡 Solution
+
+```javascript
+export function dayRate(ratePerHour) {
+  return ratePerHour * 8;
+}
+```
+
 #### Task 2 - Calculate the number of days in the budget
 
 <p align="justify">
@@ -130,6 +139,14 @@ Another day, a project manager offers the freelancer to work on a project with a
 ```javascript
 daysInBudget(20000, 89);
 // => 28
+```
+
+### 💡 Solution
+
+```javascript
+export function daysInBudget(budget, ratePerHour) {
+  return Math.floor(budget/(ratePerHour*8));
+}
 ```
 
 #### Task 3 - Calculate the price with a monthly discount
@@ -145,17 +162,9 @@ priceWithMonthlyDiscount(89, 230, 0.42);
 // => 97972
 ```
 
-### Solução
+### 💡 Solution
 
-```
-export function dayRate(ratePerHour) {
-  return ratePerHour * 8;
-}
-
-export function daysInBudget(budget, ratePerHour) {
-  return Math.floor(budget/(ratePerHour*8));
-}
-
+```javascript
 export function priceWithMonthlyDiscount(ratePerHour, numDays, discount) {
    return Math.ceil(dayRate(ratePerHour) * ((Math.floor(numDays/22) * 22)) * (1 - discount) + dayRate(ratePerHour) * (numDays % 22));
 }
