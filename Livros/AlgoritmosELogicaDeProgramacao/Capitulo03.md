@@ -1,4 +1,4 @@
-## Capítulo 03
+## Capítulo 03 - Algoritmo e suas representações
 ### 3.1 Revisão do conceito de algoritmo
 <p align="justify">
 Algoritmo é o processo de cálculo, ou resolução de um grupo de problemas, semelhantes em que se estipulam regras para obtenção do resultado. Resumindo muito: caminho para a solução de um problema
@@ -161,5 +161,37 @@ Na matemática as expressões podem ser agrupada com chaves, colchetes e parênt
 
 ### 3.11 Sub-rotinas predefinidas
 <p align="justify">
-Pode ser necessário a utilização de operações matemáticas conhecidas como seno e logaritmo. 
+Pode ser necessário a utilização de operações matemáticas conhecidas como seno e logaritmo. Em princípio todas as operações necessárias poderiam ser definidas via novos algoritmos. Entretanto, a maior parte das linguagens de programação apresentam um sub conjunto de rotinas que abordam problemas básicos de matemática e cadeia de caracteres.
+</p>
+
+#### 3.11.1 Funções matemáticas 
+<p align="justify">
+Na tabela a seguir apresentamos funções predefinidas. Os argumentos dessas funções podem ser números reais ou inteiros e o tipo de resultado é apresentado na tabela:
+
+| Função | Utilidade | Tipo de resultado |
+|---|---|---|
+| `in(x)` | Calcula o logaritmo natural de x (base e). | Número decimal |
+| `exp(x)` | Calcula e elevado a x (eˣ). | Número decimal |
+| `int(x)` | Retorna a parte inteira de x, descartando a parte decimal. | Inteiro |
+| `frac(x)` | Retorna a parte fracionária de x. | Número decimal |
+| `trunc(x)` | Remove a parte decimal, aproximando em direção a zero. | Inteiro |
+| `round(x)` | Arredonda x para o inteiro mais próximo. | Inteiro |
+| `sqr(x)` | Calcula o quadrado de x (x²). | Número |
+| `sin(x)` | Calcula o seno de x. | Número decimal |
+| `cos(x)` | Calcula o cosseno de x. | Número decimal |
+| `arctan(x)` | Calcula o arco-tangente de x. | Ângulo (radianos) |
+| `abs(x)` | Retorna o valor absoluto (módulo) de x. | Número não negativo |
+</p>
+
+#### 3.11.2 Funções e procedimentos para as cadeias de caracteres
+<p align="justify">
+As cadeias de caracteres também podem ser manipuladas. Convencionam-se as operações de cadeias de caracteres segundo a tabela:
+
+| Operação | Significado | Exemplo |
+|---|---|---|
+| `length(x)` | Retorna a quantidade de caracteres de uma string. | `length("Olá")` → `3` |
+| `concat(s1, s2)` | Junta duas strings em uma única string. | `concat("Bom", " dia")` → `"Bom dia"` |
+| `copy(s, ini, num)` | Copia uma quantidade de caracteres de uma string, começando na posição indicada. | `copy("Computador", 1, 4)` → `"Comp"` |
+| `insert(s1, s2, ini)` | Insere uma string (`s1`) dentro de outra (`s2`), na posição indicada. | `insert("Olá", " mundo", 1)` → `"Olá mundo"` |
+| `pos(s1, s2)` | Retorna a posição em que uma string (`s1`) aparece dentro de outra (`s2`). | `pos("ola", "Olá, tudo bem?")` → `0` |
 </p>

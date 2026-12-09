@@ -1,4 +1,4 @@
-## Capítulo 02
+## Capítulo 02 - Conceitos de computação e computadores
 ### 2.1 Origens da Computação
 #### 2.1.1 A necessidade de calcular
 <p align="justify">
