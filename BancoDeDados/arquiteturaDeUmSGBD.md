@@ -1,15 +1,17 @@
 # 🧑‍💻 Arquitetura de um SGBD
 <p align="justify">
-Sistema de Gerenciamento de Banco de Dados é um software utilizado para gerencias banco de dados.
+Sistema de Gerenciamento de Banco de Dados é um software utilizado para gerenciar banco de dados.
+</p>
 ---
 
 ## Modelos de dados
 <p align="justify">
-Os modelos de dados são utilizados na descrição e na construção lógicas e fisica de banco de dados. Os tipos de dados que tem relação entre eles e suas restrições são conhecidos como estrutura ou nivel:
+Os modelos de dados são utilizados na descrição e na construção lógica e física de banco de dados. Os tipos de dados que têm relação entre eles e suas restrições são conhecidos como estrutura ou nível:
 
 <ul>
-    <li>Alto Nível: Denominado como modelo de dados conceituais ou modelo Entidade-Relacionamento, o seu principal conceito é uma projeção dos dados com uma maior proximidade possível da visão que os usuário obtém dele</li>
-    <li>Baixo Nível: Modelo de dados de caráter físico, pois fornece uma visão detalhada da maneira em como os dados armazenados em um local.</li>
+    <li>Alto nível: Denominado como modelo de dados conceituais ou modelo Entidade-Relacionamento, o seu principal conceito é uma projeção dos dados com uma maior proximidade possível da visão que os usuário obtêm dele</li>
+    <li>Nível lógico: traduz o modelo conceitual para uma estrutura organizada seguindo o paradigma SGBD (tabelas, colunas, chaves e relacionamentos) mas sem entrar nos detalhes de armazenamento físico.</li>
+    <li>Baixo Nível: Modelo de dados de caráter físico, pois fornece uma visão detalhada da maneira em como os dados são armazenados em disco ou em um local físico.</li>
 </ul>
 </p>
 
@@ -17,7 +19,7 @@ Os modelos de dados são utilizados na descrição e na construção lógicas e 
 <p align="justify">
 Esquema é uma estrutura lógica que organiza e agrupa objetos do banco de dados, como tabelas, views, índices, procedimentos armazenados e funções. Uma maneira simples é pensar que:
 <ul>
-    <li>Bando de dados: um armário</li>
+    <li>Banco de dados: um armário</li>
     <li>Schema: uma gaveta do armário</li>
     <li>Tabela: os documentos dentro da gaveta</li>
 </ul>
@@ -48,7 +50,13 @@ Esse processo de concepção de um esquema se chama modelagem de dados, e existe
 
 ## Instâncias
 <p align="justify">
-Instâncias são registros em banco de dados, estruturas de memória que formam a área de uma memória compartilhada, denominada de área global do sistema. Essas instâncias atuam em processos de segundo plano. Os processos rodam sempre no servidor, localizados na memória RAM e no processador. A instância pode existir de forma independente dos arquivos de um banco de dados. Em outras palavras, a instância corresponde aos dados armazenados na tabela naquele instante, então, como a tabela pode mudar, a instância também muda com o tempo.
+Em banco de dados temos instâncias em dois significados, a depender do contexto:
+<ul>
+<li>Instância do banco de dados (estado atual): representa um conjunto de dados armazenados no banco em determinado momento. Corresponde aos registros (linhas) presentes nas tabelas. Como os dados podem ser inseridos, alterados ou excluídos, esse estado muda frequentemente.</li>
+<li>Instância do SGBD: refere-se ao conjunto de estruturas em memória e processos em execução responsáveis pelo gerenciamento do banco de dados. Inclui áreas de memória compartilhada e processos em segundo plano. Esses recursos são utilizados pelo servidor para executar operações e gerenciar o acesso aos dados.</li>
+</ul>
+
+A instância do SGBD pode existir independente dos arquivos físicos do banco de dados, dependendo do estágio de inicialização e funcionamento do sistema.
 
 | Esquema (Schema) | Instância |
 |------------------|-----------|
@@ -59,10 +67,10 @@ Instâncias são registros em banco de dados, estruturas de memória que formam 
 
 ## Tipos de arquivos
 <p align="justify">
-Para a composição de banco de dados, é necessário que os arquivos sejam gerados no momento da elaboração do banco. Existindo basicamente três tipos de arquivos:
+Para a composição de banco de dados, é necessário que os arquivos sejam gerados no momento da elaboração do banco. Existindo basicamente três tipos de arquivos (mas é importante destacar que a organização física pode variar):
 <ul>
     <li><strong>Primários:</strong> Contém informações responsáveis pela inicialização do banco de dados. Os dados de usuário e objetos podem estar contidos nesse arquivo. Os primários são de criação de usuário.</li>
     <li><strong>Secundário:</strong> São arquivos definidos pelo usuário e costumam armazenar seus dados.</li>
-    <li><strong>Log de Transações:</strong> Logs constituem em arquivos que armazenam informações de logs. Utilizadas na restauração de banco de dados.</li>
+    <li><strong>Log de Transações:</strong> São arquivos que registram alterações e operações para recuperação e restauração do banco de dados.</li>
 </ul>
 </p>

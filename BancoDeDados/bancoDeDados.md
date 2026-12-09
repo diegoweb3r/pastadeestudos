@@ -1,17 +1,17 @@
 # 🧑‍💻 Banco de Dados
 <p align="justify">
-Banco de dados é um sistema organizado para armazenar, gerenciar e recuperar informações de forma eficiente e segura. Essencial em praticamente todos o s sitemas modernos.
+Banco de dados é um sistema organizado para armazenar, gerenciar e recuperar informações de forma eficiente e segura. Essencial em praticamente todos os sistemas modernos.
 </p>
 
 ---
 
 ## Sistema de gerenciamento (SGBD)
 <p align="justify">
-Para controlar um banco de dados, utilizamos um software que chamados de Sistema de Gerenciamento de Banco de Dados, conhecido como SGBD, alguns exemplos:
+Para controlar um banco de dados, utilizamos um software que chamamos de Sistema de Gerenciamento de Banco de Dados, conhecido como SGBD, alguns exemplos:
 <ul>
     <li>MySQL</li>
-    <li>PostgresSQL</li>
-    <li>MongoDB</li>
+    <li>PostgreSQL</li>
+    <li>MongoDB (noSQL)</li>
 </ul>
 </p>
 
@@ -20,14 +20,29 @@ Para controlar um banco de dados, utilizamos um software que chamados de Sistema
 Existem dois principais tipo de banco de dados:
 
 ### Banco de dados relacional (SQL)
-É o modelo mais tradicional, onde os dados ficam organizados em tabelas e planilhas onde as <strong>linhas são os registros e as colunas os atributos</strong> sendo uma esrtutura bem organizada e facil de consultar.
+É o modelo mais tradicional, onde os dados ficam organizados em tabelas e planilhas onde as <strong>linhas são os registros e as colunas os atributos</strong> sendo uma estrutura bem organizada e fácil de consultar.
 | ID | Nome | Idade |
 |-------------|-------------|--------------|
 | 1         | Ana        | 20           |
 | 2           | Bruno   | 22           |
 
+#### Chave primária e chave estrangeira
+A primary key é o conceito básico sobre a organização de um banco de dados. Toda tabela receberá uma única chave primária, sendo usada como identificador único sem aceitar valores repetidos. Existem algumas características a definir uma chave primária:
+<ul>
+<li>Não podem ser nulas</li>
+<li>Somente uma chave primária por tabela</li>
+<li>Geralmente, mas não regra, é dada automaticamente</li> 
+<li>São as chaves para o relacionamento entre tabelas</li>
+</ul>
+Chaves estrangeiras, ou as foreign keys, diz respeito a um relacionamento entre tabelas: a chave estrangeira é uma referencia em uma tabela a uma chave primária de outra tabela. As características: 
+<ul>
+<li>Podem ser nulas</li>
+<li>É um campo em uma tabela que faz referência a um campo que é chave primária em outra tabela</li>
+<li>É possível ter nenhuma, uma ou mais em uma tabela.</li> 
+</ul>
+
 ### Banco de dados não relacionais (NoSQL)
-Não usa tabelas fixas Os dados podem ser armazenados de maneira mais flecivel, escalando melhor para grandes volumes, hoje em dia muito usado em apps modernos. Alguns formatos usados são os:
+Não usa tabelas fixas. Os dados podem ser armazenados de maneira mais flexível, escalando melhor para grandes volumes, hoje em dia muito usado em apps modernos. Alguns formatos usados são os:
 <ul>
     <li>JSON</li>
     <li>Chave Valor</li>
@@ -35,11 +50,11 @@ Não usa tabelas fixas Os dados podem ser armazenados de maneira mais flecivel, 
 </ul>
 
 ~~~
+JSON
 {
-    JSON
-  "nome": "Ana",
-  "idade": 20,
-  "notas": [8, 9, 10]
+    "nome": "Ana",
+    "idade": 20,
+    "notas": [8, 9, 10]
 }
 ~~~
 </p>
@@ -51,18 +66,18 @@ SQL ou Structured Query Language é a linguagem usada para interagir com banco d
 ### Data Manipulation Language (DML)
 Comandos de alteração de dados da tabela, podendo ser a inserção ou exclusão de dados:
 
-  * SELECT: buscar dados
+  * SELECT: buscar dados (também pode ser classificado como DQL)
     ~~~
     SELECT * FROM alunos
     --------------------
-    SELECT nome, email 
-    FROM clientes 
+    SELECT nome, email
+    FROM clientes
     WHERE cidade = 'São Paulo';
     ~~~
 * INSERT: inserir dados
     ~~~
     INSERT INTO clientes (nome, cidade)
-    VALUES ('Ana', 'Rio de Janeiro')
+    VALUES ('Ana', 'Rio de Janeiro');
     ~~~
 * UPDATE: atualizar dados existente
     ~~~
@@ -81,7 +96,7 @@ Comandos de alteração de dados da tabela, podendo ser a inserção ou exclusã
 
 ### Data Definition Language (DDL)
 <p align="justify">
-Comando utilizados para a definição da estrutura do bando de dados em si, como criar o banco de dados, acessos, alterações e etc.
+Comandos utilizados para a definição da estrutura do banco de dados em si, como criar o banco de dados, acessos, alterações e etc.
 
 * CREATE TABLE: cria tabela
   ~~~
@@ -105,7 +120,7 @@ Comando utilizados para a definição da estrutura do bando de dados em si, como
 
 ### Data Control Language (DCL)
 <p align="justify">
-Atua na restrição, premissão e bloqueios do banco de dados.
+Atua na restrição, permissão e bloqueios do banco de dados.
 
 * GRANT: concede permissão a usuários
   ~~~
@@ -121,9 +136,9 @@ Atua na restrição, premissão e bloqueios do banco de dados.
     ~~~ 
     </p>
 
-    ### Data Transition Language (DTL)
+### Data Transaction Language (DTL)
 <p align="justify">
-Responsável por registrar e salvar alterações realizadas por usurários
+Responsável por registrar e salvar alterações realizadas por usuários
 
 * COMMIT: confirma definitivamente as alterações realizadas
   ~~~
@@ -133,17 +148,10 @@ Responsável por registrar e salvar alterações realizadas por usurários
     ~~~
     ROLLBACK;
     ~~~ 
-* SAVEBACK: cria um ponto de restauração dentro da transação
+* SAVEPOINT: cria um ponto de restauração dentro da transação
     ~~~
-    SAVEBACK nome_do_arquivo;
+    SAVEPOINT nome_do_ponto;
     ~~~ 
 </p>
 
-### SQL e seus componentes
-<p align="justify">
-<ul>
-<li>Database Engine: O serviço principal de um banco de dados, possuindo varias features;</li>
-<li>Analysis Services: Processamento analitico, cruzamento de dados geração de relatorios. Muito usado em BI</li>
-<li>Reporting service: Desenvolvimento de relatórios e geração de gráficos</li>
-<li>Integration Service: Tarefas de ETL, integração, importação e exportação de dados</li>
-</p>
+

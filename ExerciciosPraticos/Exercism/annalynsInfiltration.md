@@ -92,7 +92,7 @@ canFreePrisoner(knightIsAwake, archerIsAwake, prisonerIsAwake, petDogIsPresent);
 
 ### Solução
 
-```
+```javascript
 export function canExecuteFastAttack(knightIsAwake) {
   if(knightIsAwake){
     return false;
