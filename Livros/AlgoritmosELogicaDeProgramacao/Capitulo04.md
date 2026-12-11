@@ -38,4 +38,14 @@ Essa estrutura permite a execução repetitiva de comandos enquanto uma condiç�
 #### 4.4.2 Estrutura REPITA-ATÉ
 <p align="justify">
 Estrutura possibilita a execução repetitiva de comando até que a condição seja true, ou seja, enquanto for false, ela será repetida. O bloco de comandos vem depois da expressão lógica.
-</p>]
+</p>
+
+#### 4.4.3 Estrutura PARA-ATE-FAÇA
+<p align="justify">
+É um caso particular da estrutura ENQUANTO-FAÇA, pois implementa uma estrutura ENQUANTO-FAÇA que vai repetir os comandos utilizando-se de um contador que possui certo valor inicial e que por meio de incrementos unitários e inteiros vai alcançar um valor final predefinido.
+</p>
+
+#### 4.4.5 Símbolos específicos para estruturas de repetição (ISO 5807)
+<p align="justify">
+Existe um símbolo na norma IOS5807 que específica a execução de  repetições em um fluxograma. O símbolo é o mesmo para qualquer tipo de repetição, precisando dentro dele ser explícito o seu tipo.
+</p>
