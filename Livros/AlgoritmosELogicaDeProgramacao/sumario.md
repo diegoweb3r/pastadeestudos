@@ -12,6 +12,8 @@ Resumo do livro
 * [Capítulo 01](/Livros/AlgoritmosELogicaDeProgramacao/algoritmoELogicaDeProgramacao.md#capítulo-01)
 * [Capítulo 02](/Livros/AlgoritmosELogicaDeProgramacao/Capitulo02.md)
 * [Capítulo 03](/Livros/AlgoritmosELogicaDeProgramacao/Capitulo03.md)
+* [Capítulo 04](/Livros/AlgoritmosELogicaDeProgramacao/Capitulo04.md)
+* [Capítulo 05](/Livros/AlgoritmosELogicaDeProgramacao/Capitulo05.md)
 ---
 
 <p align="justify">
